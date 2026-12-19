@@ -5,6 +5,12 @@ I built **One-Click SEO Analyzer** as a Chrome extension that analyzes on-page S
 🔗 **Chrome Web Store:** https://chromewebstore.google.com/detail/One-Click%20SEO%20Analyzer/bnapnneobolndlhdpbgncbkmapeghmkd
 
 ---
+## Screenshots
+
+![Popup interface](./screenshots/01-popup.png)
+
+![Analysis result](./screenshots/02-analysis-result.png)
+
 
 ## ✨ What It Does
 
