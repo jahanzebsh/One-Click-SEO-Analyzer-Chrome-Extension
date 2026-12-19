@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One-Click SEO Analyzer</title>
+
+  <link rel="stylesheet" href="output.css">
+  <style>
+    /* Adjust the width of the popup container */
+    body {
+        width: 600px; /* Adjust the width as needed */
+        min-height: 800px;
+    }
+</style>
+
+
+</head><body class="outline-none bg-gray-100 flex">
+
+  <!-- Vertical Sidebar Menu -->
+  <nav class="w-30 bg-white shadow-md p-2 fixed left-0 top-0 h-full flex flex-col space-y-2">
+    
+    <img src="/oneclickseo_logo.png" alt="Logo" class="w-20 h-auto">
+  <button class="tab-button bg-green-100 py-4 text-gray-600 border-l-4 border-transparent hover:border-blue-500 focus:border-blue-500" data-tab="seo">
+          SEO
+      </button>
+      <button class="tab-button bg-blue-100 py-4 text-gray-600 border-l-4 border-transparent hover:border-blue-500 focus:border-blue-500" data-tab="performance">
+          Performance
+      </button>
+      <button class="tab-button  bg-green-100 py-4 text-gray-600 border-l-4 border-transparent hover:border-blue-500 focus:border-blue-500" data-tab="links">
+          Links
+      </button>
+      <button class="tab-button bg-blue-100  py-4 text-gray-600 border-l-4 border-transparent hover:border-blue-500 focus:border-blue-500" data-tab="headings">
+          Headings
+      </button>
+      <button class="tab-button bg-green-100 py-4 text-gray-600 border-l-4 border-transparent hover:border-blue-500 focus:border-blue-500" data-tab="images">
+          Images
+      </button>
+      <button class="tab-button bg-blue-100 py-4 text-gray-600 border-l-4 border-transparent hover:border-blue-500 focus:border-blue-500" data-tab="schemas">
+          Schemas
+      </button>
+      <button class="tab-button bg-green-100 py-4 text-gray-600 border-l-4 border-transparent hover:border-blue-500 focus:border-blue-500" data-tab="metadata">
+          Meta Data
+      </button>
+      <button class="tab-button bg-blue-100 py-4 text-gray-600 border-l-4 border-transparent hover:border-blue-500 focus:border-blue-500" data-tab="missing">
+          Missings
+      </button>
+      <button class="tab-button bg-green-100 py-4 text-gray-600 border-l-4 border-transparent hover:border-blue-500 focus:border-blue-500" data-tab="outline">
+          Outline
+      </button>
+
+      
+
+      <div class="block bg-gray-100 justify-center text-center absolute bottom-0  p-2"><small> Powered By </small>
+       <a href="https://theblockread.com/" title="Powered By theblockread.com" target="_blank"> <img src="/theblockread.png" alt="theblockread" class="w-auto h-100"></a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main w-[80%] max-w-[80%] mx-auto bg-white p-2 rounded-lg shadow-md ml-28  max-h-full ">
+   
+    <div id="checkout-container" class="checkout-container"></div>
+      <!-- <h1 class="text-xl font-bold mb-4 text-center text-gray-800">OneClick-SEO-CHECKER</h1> -->
+      <div class="flex justify-center items-center">
+        <img src="/oneclickseo_logo.png" alt="Logo" class="w-40 h-auto">
+      </div>
+      <!-- Tab Content -->
+      <div class="mt-4">
+          <div class="tab-content max-w-full hidden" id="seo">
+              <!-- <p class="text-gray-700">SEO analysis on this page.</p> -->
+              <h2 class="text-lg font-bold mb-4 flex text-center gap-2"> 
+                🔍 Overview
+              </h2>
+              
+            <h2 class="text-xl font-bold mt-2 mb-4 flex items-center gap-2">
+                🔗 Links Overview
+            </h2>
+            <div class="grid grid-cols-3 mb-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Total Links -->
+                <div class="bg-blue-100 text-blue-700 px-6 py-4 rounded-lg text-center shadow-md">
+                    <p class="text-lg font-semibold">Total (Links)</p>
+                    <p class="text-2xl font-bold" id="total-links-count2">0</p>
+                </div>
+        
+                <!-- Internal Links -->
+                <!-- <div class="bg-green-100 text-green-700 px-6 py-4 rounded-lg text-center shadow-md">
+                    <p class="text-lg font-semibold">Internal</p>
+                    <p class="text-2xl font-bold" id="internal-links-count">0</p>
+                </div> -->
+        
+                <!-- Internal Links With Title -->
+                <div class="bg-green-200 text-green-800 px-6 py-4 rounded-lg text-center shadow-md">
+                    <p class="text-lg font-semibold">Internal (With Title)</p>
+                    <p class="text-2xl font-bold" id="internal-with-title-c2">0</p>
+                </div>
+        
+                <!-- Internal Links Without Title -->
+                <div class="bg-green-300 text-green-900 px-6 py-4 rounded-lg text-center shadow-md">
+                    <p class="text-lg font-semibold">Internal (Without Title)</p>
+                    <p class="text-2xl font-bold" id="internal-without-title-c2">0</p>
+                </div>
+        
+                <!-- External Links -->
+                <!-- <div class="bg-red-100 text-red-700 px-6 py-4 rounded-lg text-center shadow-md">
+                    <p class="text-lg font-semibold">External</p>
+                    <p class="text-2xl font-bold" id="external-links-count">0</p>
+                </div> -->
+        
+                <!-- External Links With Title -->
+                <div class="bg-red-200 text-red-800 px-6 py-4 rounded-lg text-center shadow-md">
+                    <p class="text-lg font-semibold">External (With Title)</p>
+                    <p class="text-2xl font-bold" id="external-with-title2">0</p>
+                </div>
+        
+                <!-- External Links Without Title -->
+                <div class="bg-red-300 text-red-900 px-6 py-4 rounded-lg text-center shadow-md">
+                    <p class="text-lg font-semibold">External (Without Title)</p>
+                    <p class="text-2xl font-bold" id="external-without-title2">0</p>
+                </div>
+        
+                <!-- Social Links -->
+                <div class="bg-yellow-100 text-yellow-700 px-6 py-4 rounded-lg text-center shadow-md">
+                    <p class="text-lg font-semibold">Social Media (Links)</p>
+                    <p class="text-2xl font-bold" id="social-links-count2">0</p>
+                </div>
+            </div>
+          </div>
+
+
+
+          <div class="tab-content max-w-full hidden" id="performance">
+        
+        <h1 class="text-xl font-bold mb-4 flex items-center gap-2">🚀 Performance Insights  </h1>
+    <p class="text-gray-600 mb-4">Real-time page performance metrics.</p>
+
+    <div class="flex justify-center gap-6">
+        <!-- Page Load Time -->
+        <div class="relative flex flex-col items-center group">
+            <div class="absolute bottom-12 hidden group-hover:block bg-gray-800 bg-opacity-90 text-white text-xs rounded px-3 py-1 z-50 shadow-lg">
+       
+                Time taken to fully load the page
+            </div>
+            <svg class="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" stroke="gray" stroke-width="8" fill="none" />
+                <circle id="page-load-circle" cx="50" cy="50" r="40" stroke="blue" stroke-width="8" fill="none"
+                    stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" />
+            </svg>
+            <p class="text-lg font-medium text-gray-700 mt-2">Page Load</p>
+            <p id="page-load-time" class="text-xl font-bold text-blue-600">0s</p>
+        </div>
+
+        <!-- DOM Load Time -->
+        <div class="relative flex flex-col items-center group">
+            <div class="absolute bottom-12 hidden group-hover:block bg-gray-800 bg-opacity-90 text-white text-xs rounded px-3 py-1 z-50 shadow-lg">
+        
+                Time taken to load and parse HTML
+            </div>
+            <svg class="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" stroke="gray" stroke-width="8" fill="none" />
+                <circle id="dom-load-circle" cx="50" cy="50" r="40" stroke="green" stroke-width="8" fill="none"
+                    stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" />
+            </svg>
+            <p class="text-lg font-medium text-gray-700 mt-2">DOM Load</p>
+            <p id="dom-load-time" class="text-xl font-bold text-green-600">0s</p>
+        </div>
+
+        <!-- Time to First Byte -->
+        <div class="relative flex flex-col items-center group">
+            <div class="absolute bottom-12 hidden group-hover:block bg-gray-800 bg-opacity-90 text-white text-xs rounded px-3 py-1 z-50 shadow-lg">
+      
+                Time taken to receive the first byte from server
+            </div>
+            <svg class="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" stroke="gray" stroke-width="8" fill="none" />
+                <circle id="ttfb-circle" cx="50" cy="50" r="40" stroke="red" stroke-width="8" fill="none"
+                    stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" />
+            </svg>
+            <p class="text-lg font-medium text-gray-700 mt-2">TTFB</p>
+            <p id="ttfb" class="text-xl font-bold text-red-600">0s</p>
+        </div>
+    </div>
+          </div>
+
+
+
+          <div class="tab-content max-w-full hidden" id="links">
+              <!-- <p class="text-gray-700">Link analysis details on this page.</p> -->
+
+              <div class="w-full mx-auto bg-white p-2 rounded-lg shadow-md ">
+                <!-- Display Links Information -->
+                <h1 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    🔗 Links Overview
+                </h1>
+                <div class="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- Total Links -->
+                    <div class="bg-blue-100 text-blue-700 px-6 py-4 rounded-lg text-center shadow-md">
+                        <p class="text-lg font-semibold">Total</p>
+                        <p class="text-2xl font-bold" id="total-links-count">0</p>
+                    </div>
+            
+                    <!-- Internal Links -->
+                    <!-- <div class="bg-green-100 text-green-700 px-6 py-4 rounded-lg text-center shadow-md">
+                        <p class="text-lg font-semibold">Internal</p>
+                        <p class="text-2xl font-bold" id="internal-links-count">0</p>
+                    </div> -->
+            
+                    <!-- Internal Links With Title -->
+                    <div class="bg-green-200 text-green-800 px-6 py-4 rounded-lg text-center shadow-md">
+                        <p class="text-lg font-semibold">Internal (With Title)</p>
+                        <p class="text-2xl font-bold" id="internal-with-title-c">0</p>
+                    </div>
+            
+                    <!-- Internal Links Without Title -->
+                    <div class="bg-green-300 text-green-900 px-6 py-4 rounded-lg text-center shadow-md">
+                        <p class="text-lg font-semibold">Internal (Without Title)</p>
+                        <p class="text-2xl font-bold" id="internal-without-title-c">0</p>
+                    </div>
+            
+                    <!-- External Links -->
+                    <!-- <div class="bg-red-100 text-red-700 px-6 py-4 rounded-lg text-center shadow-md">
+                        <p class="text-lg font-semibold">External</p>
+                        <p class="text-2xl font-bold" id="external-links-count">0</p>
+                    </div> -->
+            
+                    <!-- External Links With Title -->
+                    <div class="bg-red-200 text-red-800 px-6 py-4 rounded-lg text-center shadow-md">
+                        <p class="text-lg font-semibold">External (With Title)</p>
+                        <p class="text-2xl font-bold" id="external-with-title">0</p>
+                    </div>
+            
+                    <!-- External Links Without Title -->
+                    <div class="bg-red-300 text-red-900 px-6 py-4 rounded-lg text-center shadow-md">
+                        <p class="text-lg font-semibold">External (Without Title)</p>
+                        <p class="text-2xl font-bold" id="external-without-title">0</p>
+                    </div>
+            
+                    <!-- Social Links -->
+                    <div class="bg-yellow-100 text-yellow-700 px-6 py-4 rounded-lg text-center shadow-md">
+                        <p class="text-lg font-semibold">Social</p>
+                        <p class="text-2xl font-bold" id="social-links-count">0</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <!-- Internal Links Table -->
+                    <div class="bg-white shadow-md rounded-lg">
+                        <h2 class="text-lg font-bold mb-2">Internal Links</h2>
+                        <table class="w-full max-w-[800px] border-collapse border border-gray-200">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="border border-gray-200  max-w-[300px]">Link</th>
+                                    <th class="border border-gray-200 max-w-[300px]">Title</th>
+                                    <th class="border border-gray-200 max-w-[300px]">Follow Type</th>
+                                </tr>
+                            </thead>
+                            <tbody id="internal-links-body">
+                                <!-- Internal links will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                
+                    <!-- External Links Table -->
+                    <div class="bg-white shadow-md rounded-lg">
+                        <h2 class="text-lg font-bold mb-2">External Links</h2>
+                        <table class="w-full border-collapse border border-gray-200">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="border border-gray-200 ">Link</th>
+                                    <th class="border border-gray-200 ">Title</th>
+                                    <th class="border border-gray-200 ">Follow Type</th>
+                                </tr>
+                            </thead>
+                            <tbody id="external-links-body">
+                                <!-- External links will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                
+                    <!-- Social Media Links Table -->
+                    <div class="bg-white shadow-md rounded-lg">
+                        <h2 class="text-lg font-bold mb-2">Social Media Links</h2>
+                        <table class="w-full border-collapse border border-gray-200">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="border border-gray-200 ">Platform</th>
+                                    <th class="border border-gray-200 ">Link</th>
+                                </tr>
+                            </thead>
+                            <tbody id="social-links-body">
+                                <!-- Social links will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+            </div>
+            
+          </div>
+          <div class="tab-content max-w-full hidden" id="headings">
+              <!-- <p class="text-gray-700">Heading structure details on this page.</p> -->
+             
+              <h1 class="text-xl font-bold mb-4 flex items-center gap-2">
+                📝 Headings
+            </h1>
+              <div class="space-y-6 hidden">
+                
+                <div class="heading-group">
+                    <h2 class="text-lg font-semibold">h1:</h2>
+                    <ul class="space-y-3"><li class="flex items-center gap-3 bg-gray-100 px-4 py-3 rounded-lg shadow-sm border-l-4 border-blue-500"><span class="text-xs font-bold px-2 py-1 bg-gray-800 text-white rounded">H1</span><span class="text-gray-700 font-semibold">Trending Promo Codes</span></li><li class="flex items-center gap-3 bg-gray-100 px-4 py-3 rounded-lg shadow-sm border-l-4 border-blue-500"><span class="text-xs font-bold px-2 py-1 bg-gray-800 text-white rounded">H1</span><span class="text-gray-700 font-semibold">Most Popular Deals</span></li><li class="flex items-center gap-3 bg-gray-100 px-4 py-3 rounded-lg shadow-sm border-l-4 border-blue-500"><span class="text-xs font-bold px-2 py-1 bg-gray-800 text-white rounded">H1</span><span class="text-gray-700 font-semibold">Popular Categories</span></li><li class="flex items-center gap-3 bg-gray-100 px-4 py-3 rounded-lg shadow-sm border-l-4 border-blue-500"><span class="text-xs font-bold px-2 py-1 bg-gray-800 text-white rounded">H1</span><span class="text-gray-700 font-semibold">Sign-up For Better Deals</span></li></ul>
+                </div>
+    
+                
+    
+               
+            </div>
+          </div>
+          <div class="tab-content max-w-full hidden" id="images">
+              <!-- <p class="text-gray-700">Image optimization insights on this page.</p> -->
+              <div class="w-full mx-auto bg-white p-2 rounded-lg shadow-md">
+                <h1 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    🖼️ Images Overview
+                </h1>
+                <!-- Display Images Information -->
+             
+            
+                <!-- Images Without Alt -->
+                <div id="images-no-alt" class="mb-4">
+                    <h2 class="text-lg font-semibold">Images Without Alt (0)</h2>
+                    <div id="images-no-alt-list" class="grid grid-cols-3 gap-4">
+                        <img src="placeholder.jpg" alt="Placeholder" class="hidden w-20 h-20 object-cover rounded border">
+                    </div>
+                </div>
+            
+                <!-- Images Without Title -->
+                <div id="images-no-title" class="mb-4">
+                    <h2 class="text-lg font-semibold">Images Without Title (0)</h2>
+                    <div id="images-no-title-list" class="grid grid-cols-3 gap-4">
+                        <img src="placeholder.jpg" alt="Placeholder" class="hidden w-20 h-20 object-cover rounded border">
+                    </div>
+                </div>
+            
+                <!-- Images Without Alt & Title -->
+                <div id="images-no-alt-no-title" class="mb-4">
+                    <h2 class="text-lg font-semibold">Images Without Alt & Title (0)</h2>
+                    <div id="images-no-alt-no-title-list" class="grid grid-cols-3 gap-4">
+                        <img src="placeholder.jpg" alt="Placeholder" class="hidden w-20 h-20 object-cover rounded border">
+                    </div>
+                </div>
+            </div>
+            
+          </div>
+          <div class="tab-content max-w-full hidden" id="schemas">
+              <!-- <p class="text-gray-700">Schema markup details on this page.</p> -->
+              <div class="w-full mx-auto bg-white p-2 rounded-lg shadow-md">
+                
+                <!-- Schemas Section -->
+                <h1 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    📊 Schema & Microdata Overview
+                </h1>
+                <!-- Schema JSON-LD Section -->
+                <div id="schema-section" class="mb-4">
+                    <h2 class="text-lg font-semibold mb-2">Schema Markup (JSON-LD)</h2>
+                    <ul id="schema-list" class="list-disc space-y-2 max-w-full break-words overflow-hidden">
+                        <!-- Schema items will be inserted here dynamically -->
+                    </ul>
+                </div>
+            
+                <!-- Microdata Section -->
+                <div id="microdata-section">
+                    <h2 class="text-lg font-semibold mb-2">Microdata</h2>
+                    <ul id="microdata-list" class="list-disc space-y-2">
+                        <!-- Microdata items will be inserted here dynamically -->
+                    </ul>
+                </div>
+            </div>
+            
+          </div>
+          <div class="tab-content max-w-full hidden" id="metadata">
+              <!-- <p class="text-gray-700">Meta Data detected on this page.</p> -->
+              <div class="w-full mx-auto bg-white p-2 rounded-lg shadow-md">
+                <!-- Display Meta Information -->
+                <h1 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    🏷️ Meta Tags Overview
+                </h1>
+            
+                <!-- Title Section -->
+                <div id="meta-title" class="mb-4">
+                    <h2 class="text-lg font-semibold">Page Title</h2>
+                    <p id="meta-title-value" class="text-gray-700 bg-gray-100 p-2 rounded"></p>
+                </div>
+            
+                <!-- Meta Description Section -->
+                <div id="meta-description" class="mb-4">
+                    <h2 class="text-lg font-semibold">Meta Description</h2>
+                    <p id="meta-description-value" class="text-gray-700 bg-gray-100 p-2 rounded"></p>
+                </div>
+            
+                <!-- All Meta Tags Section -->
+                <div id="all-meta" class="mb-4">
+                    <h2 class="text-lg font-semibold">All Meta Tags</h2>
+                    <ul id="all-meta-list" class="list-disc pl-6 bg-gray-100 p-4 rounded">
+                        <li class="text-gray-700">Loading...</li>
+                    </ul>
+                </div>
+            
+                <!-- Open Graph Tags Section -->
+                <div id="open-graph" class="mb-4">
+                    <h2 class="text-lg font-semibold">Open Graph Tags</h2>
+                    <ul id="open-graph-list" class="list-disc pl-6 bg-gray-100 p-4 rounded">
+                        <li class="text-gray-700">Loading...</li>
+                    </ul>
+                </div>
+            </div>
+            
+          </div>
+          <div class="tab-content max-w-full hidden" id="missing">
+              <!-- <p class="text-gray-700">Missing elements (alt, title, meta, etc.) details on this page.</p> -->
+              <div class="bg-white p-2 rounded-lg shadow-md w-full">
+                <h1 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    ⚠️ Missing Elements Overview
+                </h1>
+                <!-- Links Without Title -->
+                <div class="flex justify-between items-center p-3 border-b">
+                    <span class="text-lg font-semibold text-gray-800">Links Without Title</span>
+                    <span class="text-blue-600 font-bold" id="ms-links-without-title">0</span>
+                </div>
+            
+                <!-- Images Without Alt & Title -->
+                <div class="flex justify-between items-center p-3 border-b">
+                    <span class="text-lg font-semibold text-gray-800">Images Without Alt & Title</span>
+                    <span class="text-red-600 font-bold" id="ms-images-without-alt-title">0</span>
+                </div>
+            
+                <!-- Schema Markup Missing -->
+                <div class="flex justify-between items-center p-3 border-b hidden" id="schema-missing">
+                    <span class="text-lg font-semibold text-gray-800">Schema Markup (JSON-LD) Missing</span>
+                    <span class="text-red-600 font-bold" >✔</span>
+                </div>
+            
+                <!-- Page Title Missing -->
+                <div class="flex justify-between items-center p-3 border-b hidden"  id="page-title-missing">
+                    <span class="text-lg font-semibold text-gray-800">Page Title Missing</span>
+                    <span class="text-red-600 font-bold">✔</span>
+                </div>
+            
+                <!-- Meta Description Missing -->
+                <div class="flex justify-between items-center p-3 hidden" id="meta-description-missing">
+                    <span class="text-lg font-semibold text-gray-800">Meta Description Missing</span>
+                    <span class="text-red-600 font-bold" >✔</span>
+                </div>
+            </div>
+            
+          </div>
+          <div class="tab-content max-w-full hidden" id="outline">
+              <!-- <p class="text-gray-700">Website outline structure on this page.</p> -->
+             
+     <div id="outline-content" class="space-y-3">
+        <div class="max-w-sm mx-auto bg-white shadow-lg rounded-lg overflow-hidden border border-gray-200">
+
+            <!-- ✅ Header Section -->
+            <header class="bg-blue-600 text-white p-4 text-center">
+                <h1 class="text-2xl font-bold" id="header-title">Website Title</h1>
+                <p class="text-sm text-blue-200" id="header-tagline">Your catchy tagline goes here</p>
+            </header>
+    
+            <!-- ✅ Navigation Menu -->
+            <nav class="bg-blue-500 text-white text-sm flex flex-wrap justify-center gap-2 px-4 py-2" id="header-menu">
+                <!-- Items will be added dynamically -->
+            </nav>
+    
+            <!-- ✅ Main Content Section -->
+            <main class="p-4" id="main-content">
+                <h2 class="text-xl font-semibold text-gray-800">Welcome to Our Site</h2>
+                <p class="text-gray-600 text-sm mt-1">
+                    Discover amazing features and benefits with our services.
+                </p>
+            </main>
+    
+           
+    
+            
+    
+            <!-- ✅ Footer Section (Dynamically Added) -->
+            <footer class="bg-gray-800 text-white text-center p-4 mt-6 border-t" id="footer-section">
+                
+                <p class="text-sm">© 2024 My Website</p>
+            </footer>
+    
+        </div>
+     </div>
+     
+
+
+
+      </div>
+  </div>
+
+  </div>
+
+  
+
+  <script src="../popup.min.js"></script>
+</body>
+</html>
