@@ -7,7 +7,7 @@ I built **One-Click SEO Analyzer** as a Chrome extension that analyzes on-page S
 ---
 ## Screenshots
 
-<img src="./screenshots/01-popup.png" alt="Popup interface" width="600">
+<img src="./screenshots/01-popup.png.png" alt="Popup interface" width="600">
 
 
 
