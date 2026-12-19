@@ -1,6 +1,16 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+@layer base {
+    body {
+      @apply font-noto;
+    }
+  }
+=======
+>>>>>>> 3e0f328 (all changes minif)
 .floating-icon {
    
     position: fixed;
@@ -12,4 +22,9 @@
     padding: 10px;
     cursor: pointer;
    
+<<<<<<< HEAD
   }
+=======
+  }
+>>>>>>> 28792cd (all files)
+>>>>>>> 3e0f328 (all changes minif)
