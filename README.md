@@ -9,7 +9,6 @@ I built **One-Click SEO Analyzer** as a Chrome extension that analyzes on-page S
 
 ![Popup interface](./screenshots/01-popup.png)
 
-![Analysis result](./screenshots/02-analysis-result.png)
 
 
 ## ✨ What It Does
